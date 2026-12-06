@@ -66,6 +66,7 @@ Rules for every round are committed before the seed. The result cannot change th
 
 | Rounds | Model | Constant | Opening market | Matches |
 |---|---|---|---|---|
+| 17 | not evaluated | | | engine stopped, see Limitations |
 | 16 | **1.19** | 1.30 | 1.38 | 9 (market 8) |
 | 15 | 1.68 | **1.47** | 1.62 | 9 (market 8) |
 | 14 | 2.55 | **2.48** | no data (0/9) | 9 |
@@ -104,9 +105,9 @@ Round 16 is the first round where the cards model beat both the constant and the
 - **The cards model sees only the referee.** No teams, stakes, game state or line-ups.
 - **Small sample.** 9 matches per round, about 60 matches in the engine so far.
 - **Referees with short histories.** Some have fewer than 10 matches in the fouls data.
-- **One bookmaker.** From Round 15 the market is Superbet only. It publishes cards prices on Thursday around noon and does not move them until kick-off, so the "closing" price is the Thursday price.
+- **One bookmaker.** From Round 15 the market is Superbet only. It publishes cards prices on Thursday around noon and in Rounds 15 and 16 did not move them until kick-off, so the "closing" price was the Thursday price. In Round 17 it moved them before kick-off in 5 of 9 matches, every time towards more cards.
 - **Market method changed.** Rounds 11 to 14 used the average of at least 2 bookmakers from a scraped page, from Round 15 one bookmaker via an odds API.
-- **Paid data.** The engine depends on a paid statistics API for fixtures, line-ups and settlement.
+- **Paid data.** The engine depends on a paid statistics API for fixtures, line-ups and settlement. When the plan ended (3 December 2026), the engine stopped: Round 17 has no prediction and no verdict.
 
 ## Next
 

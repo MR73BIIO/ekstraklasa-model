@@ -30,7 +30,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23913638
     description: "Version 0.4"
-version: "0.4"
+version: "0.5"
 keywords:
   - football
   - sports analytics

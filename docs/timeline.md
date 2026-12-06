@@ -37,3 +37,14 @@
 - The player layer moved to a structured statistics API. Checked on Round 13 against the old source: team statistics identical in 9 of 9 matches, minutes complete where the old source had 51 gaps.
 - Rounds 1 to 12 loaded from the new source: 106 of 106 matches, 4,991 player rows. Team totals compared, not overwritten.
 - Rounds 11 to 13 together: the market is ahead on cards (log-loss 0.699 vs 0.734, 23 matches); on fouls the referee-based models are ahead of the constant (4.18 vs 4.62, 24 matches).
+- Round 14: first round on the new data source. The odds page changed its layout during the round, one manual commit of the verdict. Refuted under its own rules, 5 of 7 conditions.
+- Cards odds moved to an odds API (one bookmaker, Superbet) from Round 15. No more pasted links.
+- Round 15: the first round the engine ran from the fixture list to the verdict with no code change and no manual input. 7 of 7 conditions. The constant was more accurate than the model on cards.
+- Round 16 (27–30 November): prediction committed on 27 November at 14:00, verdict on 30 November at 21:45. 7 of 7 conditions again. First round where the cards model beat the constant and the market. One round, so mostly a record, not a result.
+- Model card written after Round 16.
+
+## December 2026: a gap, on purpose
+- The paid statistics plan ended on 3 December. Only Round 17, Round 18 and two postponed matches were left before the winter break, so I did not renew it. The engine did not run Round 17: no prediction, no verdict. The gap is recorded, not filled in afterwards.
+- Match data (line-ups, minutes, player statistics, events) and the full price history of the cards market are still collected every morning on free plans, outside the engine.
+- Check: the closing cards prices rebuilt from the price history match the prices the engine saved in Round 16 (one match, two lines checked).
+

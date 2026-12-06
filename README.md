@@ -27,8 +27,9 @@ This repo shows the method, what survived, what was rejected, and why.
 | Teams | fouls of both teams | in the fouls model, not in the cards model (overfits on cards) |
 | Players | 434 player profiles, and from November per-match player statistics for 115 matches: minutes, fouls committed and drawn, cards, duels, passes | basis for the fouls model and for scouting |
 | Context | coach under pressure, derby, cup match in the week, weather | collected, tested match by match, not in the model |
-| Market | over/under lines for cards from 5 Polish bookmakers | used only to check the model, never as an input |
+| Market | over/under lines for cards: 5 Polish bookmakers until Round 14, Superbet through an odds API from Round 15 | used only to check the model, never as an input |
 
+What the model is, how it is checked and its results round by round: [`docs/model_card.md`](docs/model_card.md).
 How it is built and the rules I follow: [`docs/method.md`](docs/method.md).
 All findings with numbers and sample sizes: [`docs/findings.md`](docs/findings.md).
 How the project went, month by month: [`docs/timeline.md`](docs/timeline.md).
@@ -50,13 +51,12 @@ How the project went, month by month: [`docs/timeline.md`](docs/timeline.md).
 
 ## Current status
 
-- Rounds 11 to 13 run through the engine, each prediction committed before the first kick-off.
-- Cards against the closing market, three rounds together: the market is better (log-loss 0.699 vs 0.734, 23 matches). The model is level with a flat average. No edge, as in the first price test in Round 6.
-- Fouls, three rounds together: the referee-based models beat the constant by about 0.4 fouls per match (24 matches), but the winner still changes from round to round.
-- Round 13 failed its own process rules: the scraped match pages changed during the round and needed three code fixes and two manual inputs.
-- Fix: the player data (line-ups, minutes, events, player statistics) now comes from a structured statistics API. Rounds 1 to 13 are loaded, 115 matches.
-- The model was not changed: the pre-defined R1 condition was not met in any of the three rounds.
-- Next: Round 14 with the new data source, under the same rules.
+- Rounds 11 to 16 ran through the engine, each prediction committed before the first kick-off.
+- Rounds 15 and 16: the whole round ran with no code change and no manual input, 7 of 7 conditions. Manual steps per round went 5, 1, 0, 0 from Round 13 to 16.
+- Round 16 was the first round where the cards model beat both the league average and the market (MAE 1.19 vs 1.30 vs 1.38). One round, below the chance floor of about 1.4. Over rounds 11 to 15 the average was more accurate and the market better than the model.
+- The model was not changed: the R1 condition was not met in any round.
+- Round 17 is not evaluated. The paid statistics plan ended on 3 December and I did not renew it for the last rounds before the winter break. No prediction was sealed before the first kick-off, so there is nothing to judge. Match data and odds are still collected, on free plans, outside the engine.
+- Next: the winter break (the league returns on 30 January 2027) for the hypotheses in the model card, each written down with its thresholds before any calculation.
 
 ---
 
