@@ -1,0 +1,27 @@
+fit: 596 matches, 198 in each third, spread of the residual 2.16
+cards per match: even 4.439, favourite 3.929
+residual:        even -0.194, favourite -0.674
+effect -0.480, 95% interval [-0.890, -0.061], slope -1.387, mean I 0.206
+
+test, Rounds 1-13: 104 matches, MAE referee 1.7522, with I 1.7671, gain -0.0149
+forward, Rounds 14-17: 35 matches, MAE referee 1.7814, with I 1.7870, gain -0.0056
+  without Round 17: 27 matches, MAE referee 1.8430, with I 1.8414, gain +0.0016
+
+H-F2a: passed
+H-F2b: not passed
+H-F2c: not passed
+VERDICT: the effect exists but is too small to help the prediction
+
+left out: 12
+  not joined: 2026-08-01 Korona Kielce - Górnik Zabrze, odds file says 2026-09-15
+  not joined: 2026-08-09 Raków Częstochowa - Zagłębie Lubin, odds file says 2026-09-15
+  no referee estimate: Round 3 GKS Katowice - Wieczysta Kraków
+  no referee estimate: Round 4 Piast Gliwice - Wieczysta Kraków
+  not joined: 2026-09-01 Lech Poznań - Jagiellonia Białystok, odds file says 2026-09-03
+  not joined: 2026-09-01 Raków Częstochowa - Górnik Zabrze, odds file says 2026-09-03
+  no referee estimate: Round 7 Wieczysta Kraków - Zagłębie Lubin
+  no referee estimate: Round 9 GKS Katowice - Cracovia
+  no referee estimate: Round 9 Zagłębie Lubin - Wisła Płock
+  no referee estimate: Round 12 Motor Lublin - Zagłębie Lubin
+  no referee estimate: Round 13 Wisła Płock - Piast Gliwice
+  no referee estimate: Round 17 Wieczysta Kraków - Korona Kielce

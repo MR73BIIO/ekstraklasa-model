@@ -61,3 +61,20 @@ The thresholds above stay as they are. This part fixes how the data are read, an
 - To detect 0.30 cards with a spread of about 2.2, a test needs about 860 matches per group (5% level, 80% power). There are 198.
 - So, following the rule used since 19 December: if a fails and the interval still contains −0.30, the status is NOT ENOUGH DATA, not REFUTED.
 - Threshold b is hard to reach. A gain of 0.05 in MAE needs a difference between the thirds of more than one card. A fail in b says little about whether the effect exists.
+
+## Result, 22 December 2026
+
+**Verdict: the effect exists but is too small to help the prediction.** The model does not change.
+Script: `measure/hf2_unbalanced.py`, output in [`results/hf2_2026-12-22.txt`](../../results/hf2_2026-12-22.txt).
+
+| Point | Threshold | Result | |
+|---|---|---|---|
+| a, fit sample, 596 matches | at least 0.30 fewer cards | 0.48 fewer, 95% interval 0.06 to 0.89 | passed |
+| b, Rounds 1 to 13, 104 matches | MAE lower by at least 0.05 | MAE higher by 0.015 (1.752 → 1.767) | not passed |
+| c, Rounds 14 to 17, 35 matches | MAE not higher | MAE higher by 0.006 (1.781 → 1.787) | not passed |
+
+- Cards per match in the fit sample: 4.44 in the most even third, 3.93 in the third with the clearest favourite.
+- The interval in a is wide and only just leaves out zero. The direction is the same as in the Premier League (0.65 fewer), the size is not known well.
+- Without Round 17, which the engine did not run, point c has 27 matches and a gain of 0.002, so passed or not passed depends on one round. The verdict does not depend on it, because b failed.
+- 12 matches are left out and listed in the output: 8 without a referee estimate, 4 because the engine has the original date of a postponed match.
+- As written in the addendum, b was hard to reach with an effect of this size.

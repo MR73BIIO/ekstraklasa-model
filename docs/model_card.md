@@ -115,7 +115,7 @@ Each idea is written down with its thresholds before any calculation.
 
 | Id | Question | Status |
 |---|---|---|
-| H-F2 | Do matches with a clear favourite (1X2 prices) have fewer cards? | written, addendum of 22 December, to be computed |
+| H-F2 | Do matches with a clear favourite (1X2 prices) have fewer cards? | done 22 December: 0.48 fewer cards, but no better prediction in 2026/27; not in the model, [result](hypotheses/H-F2.md#result-22-december-2026) |
 | H-F3 | Does the foul rate of the starting eleven (fouls per 90 of each player) predict fouls and cards? | idea; needs a second seal after line-ups |
 | H-RK | Cards against matches with a similar market line | idea |
 | B | A second bookmaker that moves cards prices on match day | postponed |
