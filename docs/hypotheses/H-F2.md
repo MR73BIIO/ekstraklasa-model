@@ -39,3 +39,25 @@ already in the cards price. The goal is a more accurate model, not an edge.
 - a, b and c pass: CONFIRMED. The imbalance term can enter the model only through a separate decision written before a round,
   as with every model change.
 - a passes, b fails: the effect exists but is too small to help the prediction.
+
+## Addendum, 22 December 2026, before the calculation
+
+The thresholds above stay as they are. This part fixes how the data are read, and says what the sample can and cannot show.
+
+**What I knew when writing this:** the same question for the Premier League ([H-F2-PL](https://github.com/MR73BIIO/premier-league-model/blob/main/docs/hypotheses/H-F2-PL.md)) was calculated today: 0.65 fewer cards in matches with a clear favourite. For Ekstraklasa I have not put the 1X2 prices next to cards.
+
+**Data as they are**
+- Fit: `dowod_kartki/etapA_predykcje_cards.csv`, seasons 2024/25 and 2025/26, 596 matches, with the referee estimate `mu_ref` made only from earlier matches. Season 2023/24 has no such estimate, it was the warm-up.
+- Test: Rounds 1 to 13 of 2026/27 as in the engine database, referee estimate = the engine's `ref_lambda`. A match without an estimate is left out and listed. The two Round 4 matches played in December are not in it.
+- Forward: Rounds 14 to 17. Round 17 was not run by the engine; its results were loaded on 22 December. Point c is decided on all four rounds, and I also show it without Round 17.
+- The fit cards come from a different source than the 2026/27 cards. A constant difference between them does not change the comparison in b and c, because both forecasts carry it.
+
+**Calculation**
+- Thirds: all fit matches sorted by I, the lowest 198 and the highest 198 (ties by date, then home team).
+- Slope: least squares of the residual on I in the fit sample. Forecast = referee estimate + slope × (I − mean I of the fit sample).
+- For information, a 95% interval for a: resampling match days, 10,000 draws, seed 20261222.
+
+**How many matches**
+- To detect 0.30 cards with a spread of about 2.2, a test needs about 860 matches per group (5% level, 80% power). There are 198.
+- So, following the rule used since 19 December: if a fails and the interval still contains −0.30, the status is NOT ENOUGH DATA, not REFUTED.
+- Threshold b is hard to reach. A gain of 0.05 in MAE needs a difference between the thirds of more than one card. A fail in b says little about whether the effect exists.
