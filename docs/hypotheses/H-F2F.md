@@ -52,3 +52,21 @@ n per group ≈ 16 × (5.56 / 1.25)² ≈ 317. There are about 306 per group, so
 - a, b and c pass: **CONFIRMED**. A change of the model is still a separate decision before a round.
 
 In Rounds 19 to 22 the engine runs unchanged. The forecast with the favourite is calculated next to it.
+
+## Result, 23 December 2026
+
+**Verdict: NOT ENOUGH DATA.** The model does not change.
+Script: `measure/hf2f_fouls.py`, output in [`results/hf2f_2026-12-23.txt`](../../results/hf2f_2026-12-23.txt).
+
+| Point | Threshold | Result | |
+|---|---|---|---|
+| a, 2023/24 to 2025/26, 917 matches | at least 1.25 fouls fewer, interval below 0 | 0.80 fewer, 95% interval from 1.70 fewer to 0.08 more | not passed |
+| b, 632 matches | MAE lower by at least 0.05 | MAE lower by 0.010 (standard error 0.026), gain in 2 of 3 seasons | not passed |
+| c, Rounds 19 to 22 | | not started, because a and b did not pass | |
+
+- Effect by season: −1.06, −1.18, −0.16. The direction is the same every time, the size is not.
+- The interval contains both zero and the threshold, so the test can neither confirm nor rule out the effect.
+- If the real difference is 0.8 fouls, a test needs about 810 matches per group, that is about 8 full seasons.
+- In the Premier League the same difference was 2.43 fouls.
+
+**Seen after the result, so not a finding:** my current fouls model (teams + referee) had an MAE of 4.19 on these 632 matches, the league level alone 4.43. The gain comes from 2024/25 and 2025/26 (0.13 and 0.46); in autumn 2026/27 it is close to zero.

@@ -1,0 +1,21 @@
+a. season     matches  even    favourite  effect   (deviation from the league level)
+   2023/2024    305  +0.178     -0.878  -1.056
+   2024/2025    306  +0.106     -1.071  -1.177
+   2025/2026    306  +0.070     -0.091  -0.160
+   fouls per match: even 25.40, favourite 24.59, 305 matches in each group
+   effect -0.797, 95% interval [-1.698, +0.083]
+
+b. season     matches  MAE level  MAE model  with I    gain    slope
+   2024/2025    259      4.118      3.988   3.946  +0.042   -4.31
+   2025/2026    257      4.714      4.256   4.284  -0.028   -5.03
+   2026/2027    116      4.478      4.475   4.451  +0.024   -4.37
+   all            632  gain +0.0102, standard error 0.0262
+
+c. for Rounds 19 to 22: slope -4.4084, mean I 0.2109 (from 888 matches)
+
+H-F2Fa: not passed
+H-F2Fb: not passed (2 of 3 seasons)
+VERDICT: NOT ENOUGH DATA
+
+left out: 1
+  2023/2024 Piast Gliwice - Puszcza Niepołomice: no fouls
